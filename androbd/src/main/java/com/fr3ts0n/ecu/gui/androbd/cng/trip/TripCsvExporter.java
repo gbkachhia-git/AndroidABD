@@ -29,12 +29,10 @@ public final class TripCsvExporter {
         try (FileWriter fw = new FileWriter(out)) {
             fw.write("ID,Start,End,DurationSec,TotalKm,PetrolKm,CNGKm,PetrolL,CNGKg,"
                     + "PetrolAvgKmL,CNGAvgKmKg,CNGStatus,PetrolCostINR,CNGCostINR,TotalCostINR,"
-                    + "MaxSpeedKmh,MaxRPM,MaxCoolantC
-");
+                    + "MaxSpeedKmh,MaxRPM,MaxCoolantC");
             for (TripRecord r : trips) {
                 fw.write(String.format(Locale.US,
-                        "%d,%s,%s,%d,%.2f,%.2f,%.2f,%.3f,%.3f,%.2f,%.2f,%s,%.2f,%.2f,%.2f,%.1f,%.0f,%.1f
-",
+                        "%d,%s,%s,%d,%.2f,%.2f,%.2f,%.3f,%.3f,%.2f,%.2f,%s,%.2f,%.2f,%.2f,%.1f,%.0f,%.1f",
                         r.id,
                         fmt.format(new Date(r.startTimeMs)),
                         fmt.format(new Date(r.endTimeMs)),

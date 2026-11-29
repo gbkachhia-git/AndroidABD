@@ -109,22 +109,13 @@ public class TripHistoryActivity extends AppCompatActivity {
             cKm += r.cngDistKm;
             cKg += r.cngUsedKg;
             totCost += r.getTotalCost();
-            rows.add(String.format(Locale.US,"%s | %.1f km (P:%.1f C:%.1f)P: %.1f km/L (%.2fL) | CNG%s: %.1f km/kg (%.2fkg) | Rs %.0f",
-                    fmt.format(new Date(r.startTimeMs)),
-                    r.getTotalDistKm(), r.petrolDistKm, r.cngDistKm,
-                    r.getPetrolAvgKmL(), r.petrolUsedL,
-                    r.cngCalibrated ? "" : "(EST)",
-                    r.getCngAvgKmKg(), r.cngUsedKg, r.getTotalCost()));
+            rows.add(String.format(Locale.US,"%s | %.1f km (P:%.1f C:%.1f)P: %.1f km/L (%.2fL) | CNG%s: %.1f km/kg (%.2fkg) | Rs %.0f",fmt.format(new Date(r.startTimeMs)),r.getTotalDistKm(), r.petrolDistKm, r.cngDistKm,r.getPetrolAvgKmL(), r.petrolUsedL,r.cngCalibrated ? "" : "(EST)",r.getCngAvgKmKg(), r.cngUsedKg, r.getTotalCost()));
         }
         double avgP = pL > 0.05 ? pKm / pL : 0.0;
         double avgC = cKg > 0.05 ? cKm / cKg : 0.0;
         TripRecord live = hub.getTripComputer().getSnapshot();
-        tvSummary.setText(String.format(Locale.US,"Active Trip: %.2f km | P: %.2fL | CNG%s: %.2fkg | Rs %.0f" + "History (%d trips): %.1f km | Total Spend: Rs %.0f" + "Lifetime Avg -> Petrol: %.1f km/L | CNG%s: %.1f km/kg",
-                live.getTotalDistKm(), live.petrolUsedL, hub.getFuelManager().getCngSuffix(),
-                live.cngUsedKg, live.getTotalCost(),
-                trips.size(), totKm, totCost,
-                avgP, hub.getFuelManager().getCngSuffix(), avgC));
-        lvTrips.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, rows));
+        tvSummary.setText(String.format(Locale.US,"Active Trip: %.2f km | P: %.2fL | CNG%s: %.2fkg | Rs %.0f" + "History (%d trips): %.1f km | Total Spend: Rs %.0f" + "Lifetime Avg -> Petrol: %.1f km/L | CNG%s: %.1f km/kg",live.getTotalDistKm(), live.petrolUsedL, hub.getFuelManager().getCngSuffix(),live.cngUsedKg, live.getTotalCost(),trips.size(), totKm, totCost,avgP, hub.getFuelManager().getCngSuffix(), avgC));
+                lvTrips.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, rows));
     }
 
     private void showCalibrationDialog() {

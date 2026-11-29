@@ -107,37 +107,7 @@ public class DiagnosticsActivity extends AppCompatActivity {
         String alertText = alerts.isEmpty() ? "None" : TextUtils.join("; ", alerts);
 
         tvSensors.setText(String.format(Locale.US,
-                "CONNECTION & COMM QUALITY
-"
-                        + "• Adapter: %s | ELM State: %s
-"
-                        + "• Communication Quality: %s
-
-"
-                        + "ALTO 800 LIVE SENSORS
-"
-                        + "• RPM: %.0f rpm | Speed: %.0f km/h
-"
-                        + "• Coolant Temp: %.1f °C | Intake Air Temp: %.1f °C
-"
-                        + "• Intake MAP: %.1f kPa | Direct MAF: %.2f g/s
-"
-                        + "• Effective MAF (SD/Trim): %.2f g/s
-"
-                        + "• Throttle: %.1f%% | Engine Load: %.1f%%
-"
-                        + "• STFT B1: %.1f%% | LTFT B1: %.1f%%
-"
-                        + "• ECU Battery Voltage: %.2f V
-"
-                        + "• Lovato EXR Gas Pressure/Temp: N/A (No diagnostic cable)
-"
-                        + "• Active Alerts: %s",
-                hub.connectionLabel, hub.getElmStatus(), hub.getCommQualityLabel(),
-                hub.rpm, hub.speedKmh, hub.coolantC, hub.iatC,
-                hub.mapKpa, hub.directMafGs, hub.effectiveMafGs,
-                hub.throttlePct, hub.engineLoadPct, hub.stftPct, hub.ltftPct,
-                hub.voltageV, alertText));
+                "CONNECTION & COMM QUALITY" + "• Adapter: %s | ELM State: %s" + "• Communication Quality: %s" + "ALTO 800 LIVE SENSORS"  + "• RPM: %.0f rpm | Speed: %.0f km/h"  + "• Coolant Temp: %.1f °C | Intake Air Temp: %.1f °C"  + "• Intake MAP: %.1f kPa | Direct MAF: %.2f g/s" + "• Effective MAF (SD/Trim): %.2f g/s"  + "• Throttle: %.1f%% | Engine Load: %.1f%%"  + "• STFT B1: %.1f%% | LTFT B1: %.1f%%"  + "• ECU Battery Voltage: %.2f V" + "• Lovato EXR Gas Pressure/Temp: N/A (No diagnostic cable)" + "• Active Alerts: %s",hub.connectionLabel, hub.getElmStatus(), hub.getCommQualityLabel(),hub.rpm, hub.speedKmh, hub.coolantC, hub.iatC,hub.mapKpa, hub.directMafGs, hub.effectiveMafGs,hub.throttlePct, hub.engineLoadPct, hub.stftPct, hub.ltftPct,hub.voltageV, alertText));
 
         StringBuilder sb = new StringBuilder("DIAGNOSTIC TROUBLE CODES (DTC)
 ");

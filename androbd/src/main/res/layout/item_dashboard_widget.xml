@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp">
+
+    <LinearLayout
+        android:id="@+id/card_inner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/tv_widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <com.github.anastr.speedviewlib.AwesomeSpeedometer
+            android:id="@+id/analog_gauge"
+            android:layout_width="match_parent"
+            android:layout_height="128dp"
+            android:layout_gravity="center_horizontal"
+            android:visibility="gone"
+            app:sv_speedTextPosition="BOTTOM_CENTER"
+            app:sv_speedometerMode="TOP"
+            app:sv_cutPadding="12dp"
+            app:sv_withTremble="false"
+            app:sv_backgroundCircleColor="#1B222C"
+            app:sv_indicatorColor="#00E5FF"
+            app:sv_speedometerColor="#00E5FF"
+            app:sv_textColor="#FFFFFF"
+            app:sv_speedTextColor="#FFFFFF"
+            app:sv_unitTextColor="#B3FFFFFF" />
+
+        <TextView
+            android:id="@+id/tv_widget_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="4dp"
+            android:text="--"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_widget_unit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textSize="11sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

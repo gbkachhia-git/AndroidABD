@@ -33,24 +33,7 @@ public final class TripCsvExporter {
             for (TripRecord r : trips) {
                 fw.write(String.format(Locale.US,
                         "%d,%s,%s,%d,%.2f,%.2f,%.2f,%.3f,%.3f,%.2f,%.2f,%s,%.2f,%.2f,%.2f,%.1f,%.0f,%.1f",
-                        r.id,
-                        fmt.format(new Date(r.startTimeMs)),
-                        fmt.format(new Date(r.endTimeMs)),
-                        r.durationSec,
-                        r.getTotalDistKm(),
-                        r.petrolDistKm,
-                        r.cngDistKm,
-                        r.petrolUsedL,
-                        r.cngUsedKg,
-                        r.getPetrolAvgKmL(),
-                        r.getCngAvgKmKg(),
-                        r.cngCalibrated ? "VALIDATED" : "EST",
-                        r.petrolCost,
-                        r.cngCost,
-                        r.getTotalCost(),
-                        r.maxSpeedKmh,
-                        r.maxRpm,
-                        r.maxCoolantC));
+                        r.id,fmt.format(new Date(r.startTimeMs)),fmt.format(new Date(r.endTimeMs)),r.durationSec,r.getTotalDistKm(),r.petrolDistKm,r.cngDistKm,r.petrolUsedL,r.cngUsedKg,r.getPetrolAvgKmL(),r.getCngAvgKmKg(),r.cngCalibrated ? "VALIDATED" : "EST",r.petrolCost,r.cngCost,r.getTotalCost(),r.maxSpeedKmh,r.maxRpm,r.maxCoolantC));
             }
         }
         return out;
